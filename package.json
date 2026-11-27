@@ -1,0 +1,290 @@
+{
+  "name": "zovo-goreleaser-golangci-viewer",
+  "displayName": "GoReleaser & GoLint Viewer",
+  "description": "Inspect .goreleaser.yaml, .golangci.yml, go.work, buf.yaml and buf.gen.yaml offline in VS Code: linters, build targets, CGO matrix and Protobuf breaking rules.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/goreleaser-golangci-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/goreleaser-golangci-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/goreleaser-golangci-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "go",
+    "golang",
+    "goreleaser",
+    "golangci-lint",
+    "go.work",
+    "buf",
+    "protobuf",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-golintview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-golintview.viewer",
+        "displayName": "GoReleaser & GoLint Viewer",
+        "selector": [
+          { "filenamePattern": ".goreleaser.yaml" },
+          { "filenamePattern": ".goreleaser.yml" },
+          { "filenamePattern": "goreleaser.yaml" },
+          { "filenamePattern": "goreleaser.yml" },
+          { "filenamePattern": ".golangci.yml" },
+          { "filenamePattern": ".golangci.yaml" },
+          { "filenamePattern": "go.work" },
+          { "filenamePattern": "buf.yaml" },
+          { "filenamePattern": "buf.gen.yaml" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoGolintview.openWith",
+        "title": "Open in GoReleaser & GoLint Viewer",
+        "category": "GoReleaser & GoLint Viewer",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "zovoGolintview.openSample",
+        "title": "Open the Sample GoReleaser Config",
+        "category": "GoReleaser & GoLint Viewer"
+      },
+      {
+        "command": "zovoGolintview.openWalkthrough",
+        "title": "Get Started",
+        "category": "GoReleaser & GoLint Viewer"
+      },
+      {
+        "command": "zovoGolintview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "GoReleaser & GoLint Viewer"
+      },
+      {
+        "command": "zovoGolintview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "GoReleaser & GoLint Viewer"
+      },
+      {
+        "command": "zovoGolintview.auditGoToolchain",
+        "title": "Audit Go release & lint config (Pro, 1 free try)",
+        "category": "GoReleaser & GoLint Viewer"
+      },
+      {
+        "command": "zovoGolintview.diffGoConfigs",
+        "title": "Compare two Go toolchain configs (Pro, 1 free try)",
+        "category": "GoReleaser & GoLint Viewer"
+      },
+      {
+        "command": "zovoGolintview.exportGoInventory",
+        "title": "Export Go config inventory (Pro, 1 free try)",
+        "category": "GoReleaser & GoLint Viewer"
+      },
+      {
+        "command": "zovoGolintview.zovoPro.auditGoToolchain",
+        "title": "Zovo Pro: Audit Go release & lint config"
+      },
+      {
+        "command": "zovoGolintview.zovoPro.diffGoConfigs",
+        "title": "Zovo Pro: Compare two Go toolchain configs"
+      },
+      {
+        "command": "zovoGolintview.zovoPro.exportGoInventory",
+        "title": "Zovo Pro: Export Go config inventory"
+      },
+      {
+        "command": "zovoGolintview.zovoTitle.auditGoToolchain",
+        "title": "Zovo Pro: Audit Go release & lint config"
+      },
+      {
+        "command": "zovoGolintview.zovoTitle.diffGoConfigs",
+        "title": "Zovo Pro: Compare two Go toolchain configs"
+      },
+      {
+        "command": "zovoGolintview.zovoTitle.exportGoInventory",
+        "title": "Zovo Pro: Export Go config inventory"
+      },
+      {
+        "command": "zovoGolintview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGolintview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGolintview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGolintview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGolintview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGolintview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGolintview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoGolintview.zovoTitle.auditGoToolchain",
+          "when": "activeCustomEditorId == 'zovo-golintview.viewer' && config.zovoGolintview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoGolintview.zovoTitle.diffGoConfigs",
+          "when": "activeCustomEditorId == 'zovo-golintview.viewer' && config.zovoGolintview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoGolintview.zovoTitle.exportGoInventory",
+          "when": "activeCustomEditorId == 'zovo-golintview.viewer' && config.zovoGolintview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoGolintview.openWith",
+          "when": "resourceFilename =~ /^(\\.?goreleaser\\.ya?ml|\\.golangci\\.ya?ml|go\\.work|buf(\\.gen)?\\.yaml)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoGolintview.zovoPro.auditGoToolchain",
+          "when": "resourceFilename =~ /^(\\.?goreleaser\\.ya?ml|\\.golangci\\.ya?ml|go\\.work|buf(\\.gen)?\\.yaml)$/i && !explorerResourceIsFolder && config.zovoGolintview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoGolintview.zovoPro.diffGoConfigs",
+          "when": "resourceFilename =~ /^(\\.?goreleaser\\.ya?ml|\\.golangci\\.ya?ml|go\\.work|buf(\\.gen)?\\.yaml)$/i && !explorerResourceIsFolder && config.zovoGolintview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoGolintview.zovoPro.exportGoInventory",
+          "when": "resourceFilename =~ /^(\\.?goreleaser\\.ya?ml|\\.golangci\\.ya?ml|go\\.work|buf(\\.gen)?\\.yaml)$/i && !explorerResourceIsFolder && config.zovoGolintview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoGolintview.auditGoToolchain", "when": "config.zovoGolintview.showProTools" },
+        { "command": "zovoGolintview.diffGoConfigs", "when": "config.zovoGolintview.showProTools" },
+        { "command": "zovoGolintview.exportGoInventory", "when": "config.zovoGolintview.showProTools" },
+        { "command": "zovoGolintview.zovoPro.auditGoToolchain", "when": "false" },
+        { "command": "zovoGolintview.zovoPro.diffGoConfigs", "when": "false" },
+        { "command": "zovoGolintview.zovoPro.exportGoInventory", "when": "false" },
+        { "command": "zovoGolintview.zovoTitle.auditGoToolchain", "when": "false" },
+        { "command": "zovoGolintview.zovoTitle.diffGoConfigs", "when": "false" },
+        { "command": "zovoGolintview.zovoTitle.exportGoInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "GoReleaser & GoLint Viewer",
+      "properties": {
+        "zovoGolintview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Go toolchain config files up to this size open in GoReleaser & GoLint Viewer."
+        },
+        "zovoGolintview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed build targets, linters, workspace modules and Buf rules shown on one page."
+        },
+        "zovoGolintview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (toolchain audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoGolintview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Go toolchain config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoGolintview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.golintview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoGolintview.start",
+        "title": "Get started with GoReleaser & GoLint Viewer",
+        "description": "Inspect .goreleaser.yaml, .golangci.yml, go.work, buf.yaml and buf.gen.yaml offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a GoReleaser, golangci-lint, go.work or Buf config file",
+            "description": "Click any .goreleaser.yaml, .golangci.yml, go.work, buf.yaml or buf.gen.yaml file in the Explorer, or run Open in GoReleaser & GoLint Viewer.\n[Open the sample GoReleaser config](command:zovoGolintview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A .goreleaser.yaml file open in the viewer showing GOOS/GOARCH build targets, CGO settings and release hygiene findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoGolintview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
